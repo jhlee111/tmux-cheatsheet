@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tmux Cheat Sheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .prefix-note {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 1.1em;
+        }
+        
+        .prefix-note code {
+            background: #f0f0f0;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #764ba2;
+        }
+        
+        .sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+        }
+        
+        .section.essential {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+        }
+        
+        .section.navigation {
+            background: linear-gradient(135deg, #a8e6cf 0%, #81fbb8 100%);
+        }
+        
+        .section.panes {
+            background: linear-gradient(135deg, #ffd3b6 0%, #ffaaa5 100%);
+        }
+        
+        .section.copy-mode {
+            background: linear-gradient(135deg, #d4a5f3 0%, #c3a5f0 100%);
+        }
+        
+        .section.resize {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+        }
+        
+        .section.other {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .icon {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+        }
+        
+        .command-list {
+            list-style: none;
+        }
+        
+        .command-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            margin-bottom: 5px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+            transition: background 0.2s ease;
+        }
+        
+        .command-list li:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateX(3px);
+        }
+        
+        .key {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #2c3e50;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 1.15em;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .desc {
+            flex: 1;
+            text-align: right;
+            color: #444;
+            font-size: 0.95em;
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .sections {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⌨️ Tmux Cheat Sheet</h1>
+        <p class="prefix-note">All commands use <code>Ctrl+Space</code> as prefix</p>
+        
+        <div class="sections">
+            <!-- Essential Commands -->
+            <div class="section essential">
+                <h2>
+                    <span class="icon">⭐</span>
+                    Essential Commands
+                </h2>
+                <ul class="command-list">
+                    <li><span class="key">c</span><span class="desc">Create new window</span></li>
+                    <li><span class="key">d</span><span class="desc">Detach from session</span></li>
+                    <li><span class="key">x</span><span class="desc">Kill active pane</span></li>
+                    <li><span class="key">&</span><span class="desc">Kill current window</span></li>
+                    <li><span class="key">%</span><span class="desc">Split pane vertically</span></li>
+                    <li><span class="key">"</span><span class="desc">Split pane horizontally</span></li>
+                    <li><span class="key">:</span><span class="desc">Command prompt</span></li>
+                    <li><span class="key">?</span><span class="desc">List key bindings</span></li>
+                </ul>
+            </div>
+            
+            <!-- Navigation -->
+            <div class="section navigation">
+                <h2>
+                    <span class="icon">🧭</span>
+                    Navigation
+                </h2>
+                <ul class="command-list">
+                    <li><span class="key">0-9</span><span class="desc">Select window 0-9</span></li>
+                    <li><span class="key">n</span><span class="desc">Next window</span></li>
+                    <li><span class="key">p</span><span class="desc">Previous window</span></li>
+                    <li><span class="key">l</span><span class="desc">Last window</span></li>
+                    <li><span class="key">w</span><span class="desc">Choose window from list</span></li>
+                    <li><span class="key">s</span><span class="desc">Choose session from list</span></li>
+                    <li><span class="key">'</span><span class="desc">Prompt for window index</span></li>
+                </ul>
+            </div>
+            
+            <!-- Pane Management -->
+            <div class="section panes">
+                <h2>
+                    <span class="icon">🪟</span>
+                    Pane Management
+                </h2>
+                <ul class="command-list">
+                    <li><span class="key">o</span><span class="desc">Next pane</span></li>
+                    <li><span class="key">;</span><span class="desc">Previous active pane</span></li>
+                    <li><span class="key">↑↓←→</span><span class="desc">Select pane by direction</span></li>
+                    <li><span class="key">z</span><span class="desc">Zoom/unzoom pane</span></li>
+                    <li><span class="key">!</span><span class="desc">Break pane to new window</span></li>
+                    <li><span class="key">{</span><span class="desc">Swap pane with above</span></li>
+                    <li><span class="key">}</span><span class="desc">Swap pane with below</span></li>
+                    <li><span class="key">q</span><span class="desc">Display pane numbers</span></li>
+                    <li><span class="key">Space</span><span class="desc">Next layout</span></li>
+                </ul>
+            </div>
+            
+            <!-- Copy Mode -->
+            <div class="section copy-mode">
+                <h2>
+                    <span class="icon">📋</span>
+                    Copy & Paste
+                </h2>
+                <ul class="command-list">
+                    <li><span class="key">[</span><span class="desc">Enter copy mode</span></li>
+                    <li><span class="key">]</span><span class="desc">Paste recent buffer</span></li>
+                    <li><span class="key">=</span><span class="desc">Choose paste buffer</span></li>
+                    <li><span class="key">#</span><span class="desc">List paste buffers</span></li>
+                    <li><span class="key">-</span><span class="desc">Delete recent buffer</span></li>
+                    <li><span class="key">PPage</span><span class="desc">Copy mode & scroll up</span></li>
+                </ul>
+            </div>
+            
+            <!-- Resize -->
+            <div class="section resize">
+                <h2>
+                    <span class="icon">↔️</span>
+                    Resize & Layout
+                </h2>
+                <ul class="command-list">
+                    <li><span class="key">C-↑↓←→</span><span class="desc">Resize pane (1 step)</span></li>
+                    <li><span class="key">M-↑↓←→</span><span class="desc">Resize pane (5 steps)</span></li>
+                    <li><span class="key">M-1</span><span class="desc">Even horizontal layout</span></li>
+                    <li><span class="key">M-2</span><span class="desc">Even vertical layout</span></li>
+                    <li><span class="key">M-3</span><span class="desc">Main horizontal layout</span></li>
+                    <li><span class="key">M-4</span><span class="desc">Main vertical layout</span></li>
+                    <li><span class="key">M-5</span><span class="desc">Tiled layout</span></li>
+                    <li><span class="key">E</span><span class="desc">Spread panes evenly</span></li>
+                </ul>
+            </div>
+            
+            <!-- Other Commands -->
+            <div class="section other">
+                <h2>
+                    <span class="icon">🔧</span>
+                    Other Commands
+                </h2>
+                <ul class="command-list">
+                    <li><span class="key">,</span><span class="desc">Rename window</span></li>
+                    <li><span class="key">$</span><span class="desc">Rename session</span></li>
+                    <li><span class="key">i</span><span class="desc">Display window info</span></li>
+                    <li><span class="key">t</span><span class="desc">Show clock</span></li>
+                    <li><span class="key">f</span><span class="desc">Search for pane</span></li>
+                    <li><span class="key">C-z</span><span class="desc">Suspend client</span></li>
+                    <li><span class="key">~</span><span class="desc">Show messages</span></li>
+                    <li><span class="key">C</span><span class="desc">Customize options</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
